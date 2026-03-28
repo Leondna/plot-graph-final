@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scatter Plot Interactive</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="panel">
+      <h1>Scatter Plot Interactive</h1>
+      <p>Enter values, plot the graph, select one or more <strong>X</strong> marks, then choose how to join only the selected points.</p>
+    </header>
+
+    <section class="panel controls">
+      <div class="meta-grid">
+        <label>
+          Graph Title
+          <input id="graphTitle" type="text" />
+        </label>
+        <label>
+          X-Axis Name
+          <input id="xAxisName" type="text" />
+        </label>
+        <label>
+          Y-Axis Name
+          <input id="yAxisName" type="text" />
+        </label>
+      </div>
+
+      <div class="join-options join-actions">
+        <span class="join-label">Selected X Actions</span>
+        <button id="joinStraightBtn" type="button">Join with Straight Line</button>
+        <button id="joinBestFitLineBtn" type="button">Join with Best Fit Line</button>
+        <button id="joinBestFitCurveBtn" type="button">Join with Best Fit Curve</button>
+        <button id="clearSelectionBtn" type="button" class="secondary">Clear Selection</button>
+      </div>
+
+      <div class="axis-options">
+        <span class="join-label">Display Options</span>
+        <label><input id="toggleXScale" type="checkbox" checked /> Show X-axis scale</label>
+        <label><input id="toggleYScale" type="checkbox" checked /> Show Y-axis scale</label>
+        <label><input id="toggleDataPlots" type="checkbox" checked /> Show data plots</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>X Values</th>
+              <th>Y Values</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+
+      <div class="button-row">
+        <button id="addRowBtn" type="button">Add Row</button>
+        <button id="plotBtn" type="button">Plot Graph</button>
+        <button id="toggleGridBtn" type="button" class="secondary">Gridlines: On</button>
+        <button id="resetLinesBtn" type="button">Reset Joined Lines / Curves</button>
+        <button id="clearAllBtn" type="button" class="danger">Clear All</button>
+      </div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section class="panel chart-panel">
+      <canvas id="chartCanvas" width="900" height="620"></canvas>
+      <div class="instructions">
+        <strong>How to use:</strong> Click any number of <strong>X</strong> marks to select them. Then use one of the three action buttons to draw a straight line, a best fit line, or a best fit curve for the selected points. You can repeat this with different selections.
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
